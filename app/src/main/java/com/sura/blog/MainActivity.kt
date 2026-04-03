@@ -12,12 +12,16 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.sura.blog.ui.theme.BlogTheme
+import timber.log.Timber
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+
+        Timber.d("onCreate: Activity is being created")
         enableEdgeToEdge()
         setContent {
+            Timber.d("onCreate: Setting content")
             BlogTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
@@ -27,6 +31,7 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        Timber.d("onCreate: Content set complete")
     }
 }
 
